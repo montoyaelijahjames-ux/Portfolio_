@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Elijah Montoya — Portfolio 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#0e0d12; --bg-2:#15131b; --bg-3:#1c1925; --line:#2a2733;
+  --ink:#f5f3ee; --ink-dim:#a9a4b8; --ink-mute:#6f6a7e;
+  --accent:#c8a8ff; --accent-2:#f0e58c;
+}
+@page{ size: A4; margin: 0; }
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{ background:var(--bg); color:var(--ink); font-family:'Inter Tight',sans-serif; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+img{display:block;max-width:100%;}
+
+.page{
+  width:210mm; height:297mm;
+  padding:18mm 16mm;
+  page-break-after:always;
+  position:relative;
+  overflow:hidden;
+  background:var(--bg);
+}
+.page:last-child{ page-break-after:auto; }
+
+/* Page header / footer */
+.pg-header{
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:9pt; color:var(--ink-mute);
+  letter-spacing:0.15em; text-transform:uppercase;
+  margin-bottom: 10mm;
+}
+.pg-header .logo{
+  font-family:'Fraunces',serif; font-weight:600; color:var(--ink);
+  letter-spacing:1px; text-transform:none; font-size:12pt;
+}
+.pg-header .logo span{ color:var(--accent); }
+.pg-footer{
+  position:absolute; bottom:10mm; left:16mm; right:16mm;
+  display:flex; justify-content:space-between;
+  font-size:8pt; color:var(--ink-mute); letter-spacing:0.1em; text-transform:uppercase;
+  border-top:1px solid var(--line); padding-top:5mm;
+}
+
+/* Eyebrow */
+.eyebrow{
+  font-size:8pt; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--accent); font-weight:500; margin-bottom:8mm;
+  display:flex; align-items:center; gap:8px;
+}
+.eyebrow::before{ content:""; width:18px; height:1px; background:var(--accent); display:inline-block;}
+
+/* ======================= PAGE 1 — COVER ======================= */
+.cover{
+  background:
+    radial-gradient(circle at 80% 20%, rgba(200,168,255,0.22), transparent 50%),
+    radial-gradient(circle at 10% 80%, rgba(240,229,140,0.10), transparent 50%),
+    var(--bg);
+  padding:0;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  align-items:center;
+  position:relative;
+}
+.cover__bg{
+  position:absolute; top:-120px; right:-120px;
+  width:380px; height:380px; border-radius:50%;
+  background: conic-gradient(from 180deg, var(--accent-2), var(--accent), transparent);
+  opacity:0.45; filter:blur(60px);
+}
+.cover__copy{ padding: 0 0 0 16mm; position:relative; z-index:2;}
+.cover__year{
+  font-size:9pt; color:var(--accent); letter-spacing:0.25em;
+  text-transform:uppercase; margin-bottom:14mm;
+}
+.cover__hello{ font-family:'Fraunces',serif; font-style:italic; color:var(--accent); font-size:18pt; margin-bottom:4mm; }
+.cover__name{
+  font-family:'Fraunces',serif; font-weight:400;
+  font-size:54pt; line-height:0.95; letter-spacing:-0.02em;
+  margin-bottom:8mm;
+}
+.cover__name em{
+  font-style:italic; font-weight:500;
+  background:linear-gradient(120deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.cover__role{
+  display:inline-block;
+  background:var(--bg-3);
+  border:1px solid var(--accent);
+  padding:8px 16px; border-radius:999px;
+  font-size:10pt; font-weight:500; color:var(--ink);
+  margin-bottom:14mm;
+}
+.cover__contact{
+  display:grid; gap:3mm; font-size:9.5pt; color:var(--ink-dim);
+}
+.cover__contact strong{ color:var(--ink); font-weight:600; display:block; font-size:8pt;
+  text-transform:uppercase; letter-spacing:0.15em; color:var(--accent); margin-bottom:1mm;}
+
+.cover__photo{
+  position:relative; padding:0 16mm 0 8mm;
+  display:flex; align-items:center; justify-content:center; height:100%;
+}
+.cover__photo-frame{
+  width:75mm; height:75mm; border-radius:50%; overflow:hidden;
+  border:1px solid var(--line);
+  position:relative; z-index:2;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+}
+.cover__photo-frame img{ width:100%; height:100%; object-fit:cover; }
+.cover__ring{
+  position:absolute; width:90mm; height:90mm;
+  border:1px dashed var(--accent); border-radius:50%; opacity:0.5;
+  z-index:1;
+}
+.cover__dot{
+  position:absolute; left:8mm; bottom:30mm;
+  width:18mm; height:18mm; border-radius:50%;
+  background:var(--accent); opacity:0.45; filter:blur(2px);
+}
+
+/* ======================= GENERAL HEADINGS ======================= */
+.h-section{
+  font-family:'Fraunces',serif; font-weight:400;
+  font-size:32pt; line-height:1.05; letter-spacing:-0.02em;
+  margin-bottom:6mm;
+}
+.h-section em{ font-style:italic; color:var(--accent); font-weight:500; }
+.h-sub{ color:var(--ink-dim); font-size:11pt; margin-bottom:10mm; max-width:160mm; }
+
+/* ======================= ABOUT PAGE ======================= */
+.about-grid{ display:grid; grid-template-columns: 1.4fr 1fr; gap:8mm; margin-top:6mm;}
+.about-text p{ color:var(--ink-dim); font-size:10.5pt; line-height:1.55; margin-bottom:4mm; }
+.about-text em{ color:var(--ink); font-style:italic; }
+.about-card{
+  background:var(--bg-2); border:1px solid var(--line); border-radius:14px;
+  padding:8mm 7mm;
+}
+.about-card h3{
+  font-family:'Fraunces',serif; font-weight:500; color:var(--accent);
+  font-size:12pt; margin-bottom:5mm;
+}
+.about-card ul{ list-style:none; }
+.about-card li{
+  font-size:9pt; color:var(--ink-dim); padding:3mm 0;
+  border-top:1px solid var(--line); display:flex; gap:8px; align-items:center;
+}
+.about-card li:first-child{ border-top:none; }
+
+.stats-row{
+  display:grid; grid-template-columns: repeat(3, 1fr); gap:6mm;
+  margin-top:10mm;
+}
+.stat{
+  background:var(--bg-2); border:1px solid var(--line); border-radius:14px;
+  padding:7mm 6mm;
+}
+.stat strong{
+  font-family:'Fraunces',serif; font-weight:500; font-size:24pt; color:var(--accent);
+  display:block; line-height:1; margin-bottom:3mm;
+}
+.stat span{ font-size:8pt; color:var(--ink-mute); text-transform:uppercase; letter-spacing:0.15em; }
+
+/* ======================= SERVICES PAGE ======================= */
+.services{ display:grid; grid-template-columns:1fr 1fr; gap:5mm; margin-top:4mm; }
+.service{
+  background:var(--bg-2); border:1px solid var(--line); border-radius:12px;
+  padding:6mm;
+}
+.service--accent{ background:var(--bg-3); border-color: rgba(200,168,255,0.3); }
+.service .num{ font-family:'Fraunces',serif; font-style:italic; color:var(--accent); font-size:14pt; margin-bottom:3mm; }
+.service h3{ font-family:'Fraunces',serif; font-weight:500; font-size:13pt; margin-bottom:2mm; }
+.service p{ font-size:9pt; color:var(--ink-dim); line-height:1.5; }
+
+/* ======================= WORK PAGES ======================= */
+.work-item{
+  background:var(--bg-2); border:1px solid var(--line); border-radius:14px;
+  overflow:hidden; margin-bottom:5mm;
+  display:grid; grid-template-columns: 1.2fr 1fr; gap:0;
+  height: 70mm;
+}
+.work-item__media{ background:var(--bg); overflow:hidden; }
+.work-item__media img{ width:100%; height:100%; object-fit:cover; }
+.work-item__copy{ padding:6mm 5mm; display:flex; flex-direction:column; }
+.work-item__tag{ font-size:7pt; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); margin-bottom:2mm; }
+.work-item__copy h3{ font-family:'Fraunces',serif; font-weight:500; font-size:14pt; line-height:1.1; margin-bottom:1mm; letter-spacing:-0.01em;}
+.work-item__period{ font-size:7.5pt; color:var(--ink-mute); font-style:italic; margin-bottom:2mm; }
+.work-item__copy p{ font-size:8.5pt; color:var(--ink-dim); line-height:1.45; margin-bottom:auto;}
+.work-item__metrics{ list-style:none; display:flex; gap:4mm; padding-top:2mm; margin-top:3mm; border-top:1px solid var(--line); flex-wrap:wrap; }
+.work-item__metrics li{ display:flex; flex-direction:column; }
+.work-item__metrics strong{ font-family:'Fraunces',serif; font-size:12pt; color:var(--accent); font-weight:500; line-height:1; margin-bottom:1mm;}
+.work-item__metrics span{ font-size:6.5pt; text-transform:uppercase; letter-spacing:0.12em; color:var(--ink-mute); }
+
+/* ======================= TESTIMONIALS PAGE ======================= */
+.testimonials{ display:grid; grid-template-columns:1fr 1fr; gap:5mm; margin-top:6mm; }
+.testimonial{
+  background:var(--bg-2); border:1px solid var(--line); border-radius:14px;
+  padding:7mm 6mm; position:relative;
+}
+.testimonial--accent{ background:linear-gradient(160deg,var(--bg-3),var(--bg-2)); border-color:var(--accent); }
+.testimonial::before{
+  content:"\201C"; position:absolute; top:-3mm; right:6mm;
+  font-family:'Fraunces',serif; font-size:48pt; line-height:1; color:var(--accent); opacity:0.25;
+}
+.testimonial blockquote{
+  font-family:'Fraunces',serif; font-style:italic; font-size:11pt; line-height:1.5;
+  color:var(--ink); margin-bottom:5mm;
+}
+.testimonial figcaption{
+  display:flex; align-items:center; gap:3mm;
+  padding-top:3mm; border-top:1px solid var(--line);
+}
+.av{
+  width:9mm; height:9mm; border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#1a1422; display:grid; place-items:center;
+  font-weight:700; font-size:9pt; flex-shrink:0;
+}
+.av--c{ background:linear-gradient(135deg,#ff9bb3,#c8a8ff); }
+.av--b{ background:linear-gradient(135deg,#8acfff,#c8a8ff); }
+.testimonial figcaption strong{ font-size:10pt; font-weight:600; color:var(--ink); display:block; }
+.testimonial figcaption span{ font-size:8pt; color:var(--ink-mute); }
+
+/* ======================= TOOLS PAGE ======================= */
+.tools-group{ margin-bottom:8mm; }
+.tools-group__label{
+  font-size:8pt; letter-spacing:0.2em; text-transform:uppercase; color:var(--ink-mute);
+  margin-bottom:4mm; padding-bottom:2mm; border-bottom:1px solid var(--line);
+}
+.tools{ display:grid; grid-template-columns: repeat(6, 1fr); gap:3mm; }
+.tool{
+  background:var(--bg-2); border:1px solid var(--line); border-radius:10px;
+  padding:5mm 3mm; text-align:center;
+  display:flex; flex-direction:column; align-items:center; gap:2mm;
+}
+.tool img{ width:9mm; height:9mm; object-fit:contain; }
+.tool span{ font-size:7.5pt; color:var(--ink-dim); font-weight:500; }
+.tool__text{
+  width:9mm; height:9mm; background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#1a1422; font-weight:700; font-size:6pt;
+  display:grid; place-items:center; border-radius:5px;
+}
+.tool__badge{
+  width:9mm; height:9mm; border-radius:5px;
+  display:grid; place-items:center;
+  font-family:'Fraunces',serif; font-weight:600;
+  font-size:12pt; color:#fff; letter-spacing:-0.02em;
+}
+
+/* ======================= FINAL PAGE ======================= */
+.final{
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  text-align:center; padding-top:30mm;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(200,168,255,0.14), transparent 60%),
+    var(--bg-3);
+}
+.final h2{
+  font-family:'Fraunces',serif; font-weight:400;
+  font-size:48pt; line-height:1.05; letter-spacing:-0.02em;
+  margin-bottom:6mm; max-width:160mm;
+}
+.final h2 em{ font-style:italic; color:var(--accent); }
+.final p{
+  color:var(--ink-dim); font-size:12pt; max-width:140mm; margin-bottom:14mm;
+}
+.final-contacts{
+  display:grid; grid-template-columns: 1fr 1fr; gap:4mm;
+  width:140mm; margin-bottom:12mm;
+}
+.final-contacts a{
+  background:var(--bg-2); border:1px solid var(--line); border-radius:12px;
+  padding:6mm 5mm; text-align:left;
+  display:flex; flex-direction:column; gap:1mm;
+  text-decoration:none;
+}
+.final-contacts a span{ font-size:7.5pt; color:var(--accent); text-transform:uppercase; letter-spacing:0.2em;}
+.final-contacts a strong{ font-family:'Fraunces',serif; font-weight:500; font-size:11pt; color:var(--ink);}
+
+.final-thanks{
+  font-family:'Fraunces',serif; font-style:italic; font-size:14pt; color:var(--accent);
+  margin-top:8mm;
+}
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1: COVER ============ -->
+<section class="page cover">
+  <div class="cover__bg"></div>
+  <div class="cover__copy">
+    <div class="cover__year">Portfolio · 2026</div>
+    <p class="cover__hello">Hello,</p>
+    <h1 class="cover__name">I'm <em>Elijah</em><br/>Montoya.</h1>
+    <div class="cover__role">Social Media Manager · Video Editor · Graphic Designer</div>
+    <div class="cover__contact">
+      <p><strong>Email</strong>eljamesm1@gmail.com</p>
+      <p><strong>Phone</strong>+63 991 683 9454</p>
+      <p><strong>Location</strong>Angeles City, Philippines</p>
+    </div>
+  </div>
+  <div class="cover__photo">
+    <div class="cover__ring"></div>
+    <div class="cover__dot"></div>
+    <div class="cover__photo-frame">
+      <img src="assets/headshot.jpeg" alt="Elijah Montoya" />
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 2: ABOUT ============ -->
+<section class="page">
+  <div class="pg-header">
+    <span class="logo">EM<span style="color:var(--accent);">.</span></span>
+    <span>01 / About</span>
+  </div>
+
+  <p class="eyebrow">About me</p>
+  <h2 class="h-section">A creative-operator hybrid <em>built for growth.</em></h2>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a Social Media Manager, Video Editor, and Graphic Designer with 4+ years of experience producing content that performs — not content that just <em>looks</em> nice.</p>
+      <p>I work with startups and creators (mostly US-based) to grow their audience, increase engagement, and turn followers into customers. From strategy to execution — calendar, captions, creatives, reels, analytics — I run the full content cycle and increasingly use AI to ship faster without losing quality.</p>
+      <p>Currently building toward my own social media + AI outsourcing agency.</p>
+    </div>
+    <div class="about-card">
+      <h3>Quick facts</h3>
+      <ul>
+        <li>📍 Angeles City, Philippines</li>
+        <li>🌎 PH / US / AU timezones</li>
+        <li>🎯 Organic growth + AI</li>
+        <li>💼 Sphere Rocket VA</li>
+        <li>🎓 BS Comp Eng — HAU</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat"><strong>65.6K+</strong><span>Reach Generated</span></div>
+    <div class="stat"><strong>327K+</strong><span>Video Views</span></div>
+    <div class="stat"><strong>200+</strong><span>Pieces of Content</span></div>
+  </div>
+
+  <div class="pg-footer"><span>Elijah Montoya · Portfolio 2026</span><span>Page 02</span></div>
+</section>
+
+<!-- ============ PAGE 3: SERVICES ============ -->
+<section class="page">
+  <div class="pg-header">
+    <span class="logo">EM<span style="color:var(--accent);">.</span></span>
+    <span>02 / Services</span>
+  </div>
+
+  <p class="eyebrow">What I do</p>
+  <h2 class="h-section">Services that <em>move the needle.</em></h2>
+  <p class="h-sub">Pick what you need — or hand me the whole stack and I'll run it end-to-end.</p>
+
+  <div class="services">
+    <article class="service">
+      <div class="num">01</div>
+      <h3>Social Media Management</h3>
+      <p>Strategy, content calendars, posting, community engagement, analytics & reporting across Facebook, Instagram, TikTok, YouTube & LinkedIn.</p>
+    </article>
+    <article class="service service--accent">
+      <div class="num">02</div>
+      <h3>Video Editing</h3>
+      <p>Reels, shorts, YouTube cuts, wedding & event videos, podcast clips. Premiere Pro, After Effects, CapCut, Filmora.</p>
+    </article>
+    <article class="service service--accent">
+      <div class="num">03</div>
+      <h3>Graphic Design</h3>
+      <p>Posts, carousels, thumbnails, posters, banners, branded templates. Canva, Photoshop, Illustrator.</p>
+    </article>
+    <article class="service">
+      <div class="num">04</div>
+      <h3>SEO Captions & Strategy</h3>
+      <p>Keyword-driven captions, hashtag research, content pillars, and growth strategies that actually drive reach.</p>
+    </article>
+    <article class="service">
+      <div class="num">05</div>
+      <h3>Executive Assistance</h3>
+      <p>Email management, calendar management, meeting prep, admin tasks & general VA support — keeping your day clear.</p>
+    </article>
+    <article class="service service--accent">
+      <div class="num">06</div>
+      <h3>AI Workflow Automation</h3>
+      <p>AI-powered systems for content production, scheduling, reporting and repetitive admin so you ship faster.</p>
+    </article>
+  </div>
+
+  <div class="pg-footer"><span>Elijah Montoya · Portfolio 2026</span><span>Page 03</span></div>
+</section>
+
+<!-- ============ PAGE 4: WORK PART 1 ============ -->
+<section class="page">
+  <div class="pg-header">
+    <span class="logo">EM<span style="color:var(--accent);">.</span></span>
+    <span>03 / Selected Work</span>
+  </div>
+
+  <p class="eyebrow">Selected work</p>
+  <h2 class="h-section">Real projects. <em>Real numbers.</em></h2>
+
+  <article class="work-item">
+    <div class="work-item__media"><img src="assets/work/cog-clarkview-1.jpeg" alt="" /></div>
+    <div class="work-item__copy">
+      <p class="work-item__tag">Social Media · Video · Strategy</p>
+      <h3>Church of God Clarkview</h3>
+      <p class="work-item__period">2020 — 2024 · Social Media Manager / Video Editor</p>
+      <p>Led full content production and live event broadcasting. Designed posts, thumbnails, reels, and built content strategy that lifted reach and engagement consistently month-over-month.</p>
+      <ul class="work-item__metrics">
+        <li><strong>65.6K</strong><span>Reach</span></li>
+        <li><strong>327K</strong><span>3-sec views</span></li>
+        <li><strong>1,396h</strong><span>Watch time</span></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="work-item">
+    <div class="work-item__media"><img src="assets/work/liftz-ai.jpeg" alt="" /></div>
+    <div class="work-item__copy">
+      <p class="work-item__tag">Video Editing · Reels · Brand</p>
+      <h3>Liftz.AI</h3>
+      <p class="work-item__period">2020 — 2022 · Video Editor / Social Media Manager</p>
+      <p>Edited reels for a content creator promoting a fitness app launch. Each cut engineered to highlight key product features and resonate with the target audience — used in paid + organic campaigns.</p>
+    </div>
+  </article>
+
+  <article class="work-item">
+    <div class="work-item__media"><img src="assets/work/casual-healthcare.jpeg" alt="" /></div>
+    <div class="work-item__copy">
+      <p class="work-item__tag">YouTube · Thumbnails · SEO</p>
+      <h3>Casual Healthcare</h3>
+      <p class="work-item__period">2022 · Thumbnail Creator / Social Media</p>
+      <p>Created click-optimized thumbnails and managed YouTube social presence with a focus on SEO and discoverability. Visual systems built to lift CTR and grow viewership for healthcare-focused content.</p>
+    </div>
+  </article>
+
+  <div class="pg-footer"><span>Elijah Montoya · Portfolio 2026</span><span>Page 04</span></div>
+</section>
+
+<!-- ============ PAGE 5: WORK PART 2 ============ -->
+<section class="page">
+  <div class="pg-header">
+    <span class="logo">EM<span style="color:var(--accent);">.</span></span>
+    <span>03 / Selected Work</span>
+  </div>
+
+  <p class="eyebrow">Selected work · cont.</p>
+  <h2 class="h-section">More from the <em>portfolio.</em></h2>
+
+  <article class="work-item">
+    <div class="work-item__media"><img src="assets/work/christine-ig.png" alt="" /></div>
+    <div class="work-item__copy">
+      <p class="work-item__tag">Reels · Brand Content · Analytics</p>
+      <h3>Taproot Nutrition · Christine MacCarroll</h3>
+      <p class="work-item__period">3-month engagement · Social Media Manager / Content Producer</p>
+      <p>Managed @christine.maccarroll — brain health + detox educator. Produced and posted Reels reaching 3,500 — 9,600+ views, growing audience to 2,300+ followers across 536 posts.</p>
+      <ul class="work-item__metrics">
+        <li><strong>9.6K</strong><span>Top reel views</span></li>
+        <li><strong>536</strong><span>Posts produced</span></li>
+        <li><strong>2.3K+</strong><span>Followers</span></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="work-item">
+    <div class="work-item__media"><img src="assets/work/cog-clarkview-2.jpeg" alt="" /></div>
+    <div class="work-item__copy">
+      <p class="work-item__tag">Wedding Video · Color Grading · Editing</p>
+      <h3>Red Imagination Adventure</h3>
+      <p class="work-item__period">Dec 2022 · Wedding Video Editor</p>
+      <p>Edited and assembled raw wedding footage into cohesive, high-quality videos. Color-corrected for emotional impact, synced music to the couple's style, and added creative transitions, titles, and effects to highlight key moments.</p>
+    </div>
+  </article>
+
+  <article class="work-item">
+    <div class="work-item__media"><img src="assets/work/cog-events.jpeg" alt="" /></div>
+    <div class="work-item__copy">
+      <p class="work-item__tag">Current Role · Creative Operations · Marketing</p>
+      <h3>Sphere Rocket VA</h3>
+      <p class="work-item__period">Mar 2025 — Present · Marketing & Creative Operations Specialist</p>
+      <p>Supporting US-based clients with end-to-end social media management, creative production, content scheduling, and AI-powered workflow automation. Building scalable systems for content output.</p>
+    </div>
+  </article>
+
+  <div class="pg-footer"><span>Elijah Montoya · Portfolio 2026</span><span>Page 05</span></div>
+</section>
+
+<!-- ============ PAGE 6: TESTIMONIALS ============ -->
+<section class="page">
+  <div class="pg-header">
+    <span class="logo">EM<span style="color:var(--accent);">.</span></span>
+    <span>04 / Testimonials</span>
+  </div>
+
+  <p class="eyebrow">Testimonials</p>
+  <h2 class="h-section">What clients <em>have said.</em></h2>
+
+  <div class="testimonials">
+    <figure class="testimonial">
+      <blockquote>"The videos are great and you've done a really good job, Elijah. You're open for a chat, receptive to feedback, and honest. These positive attitudes need to stay."</blockquote>
+      <figcaption>
+        <div class="av">MG</div>
+        <div><strong>Miko G. Gunawan</strong><span>Social Media Influencer / Photographer</span></div>
+      </figcaption>
+    </figure>
+
+    <figure class="testimonial testimonial--accent">
+      <blockquote>"I do appreciate the effort you have put forth to understand my audience and support content production and analytics. I wish you the best in your future endeavors."</blockquote>
+      <figcaption>
+        <div class="av av--c">CM</div>
+        <div><strong>Christine MacCarroll</strong><span>Founder · Taproot Nutrition</span></div>
+      </figcaption>
+    </figure>
+
+    <figure class="testimonial">
+      <blockquote>"Focus and emotion are definitely a must — that's what moves people with the highlight video. I can see what you're trying to do with the relevant B-rolls and overlays. I appreciate it."</blockquote>
+      <figcaption>
+        <div class="av av--b">CL</div>
+        <div><strong>Client feedback</strong><span>Wedding / Event Highlight Project</span></div>
+      </figcaption>
+    </figure>
+
+    <figure class="testimonial">
+      <blockquote>"There are parts where you used relevant B-rolls and overlays, so I can see what you're trying to do. I know you're doing your best within your capacity, and I appreciate it."</blockquote>
+      <figcaption>
+        <div class="av">MG</div>
+        <div><strong>Miko G. Gunawan</strong><span>Business Owner / Influencer</span></div>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="pg-footer"><span>Elijah Montoya · Portfolio 2026</span><span>Page 06</span></div>
+</section>
+
+<!-- ============ PAGE 7: TOOLS ============ -->
+<section class="page">
+  <div class="pg-header">
+    <span class="logo">EM<span style="color:var(--accent);">.</span></span>
+    <span>05 / Tools</span>
+  </div>
+
+  <p class="eyebrow">My everyday stack</p>
+  <h2 class="h-section">Tools I <em>actually use.</em></h2>
+  <p class="h-sub">Creative software, business platforms, and AI tools — the kit I rely on to ship work fast.</p>
+
+  <div class="tools-group">
+    <p class="tools-group__label">Creative Software</p>
+    <div class="tools">
+      <div class="tool"><div class="tool__badge" style="background:linear-gradient(135deg,#9999FF,#6E63E0);">Pr</div><span>Premiere Pro</span></div>
+      <div class="tool"><div class="tool__badge" style="background:linear-gradient(135deg,#D5A3FF,#9999FF);">Ae</div><span>After Effects</span></div>
+      <div class="tool"><div class="tool__badge" style="background:linear-gradient(135deg,#31A8FF,#0067B3);">Ps</div><span>Photoshop</span></div>
+      <div class="tool"><div class="tool__badge" style="background:linear-gradient(135deg,#00C4CC,#7D2AE7);">Cv</div><span>Canva</span></div>
+      <div class="tool"><img src="assets/logos/wondersharefilmora.svg" alt=""/><span>Filmora</span></div>
+      <div class="tool"><div class="tool__badge" style="background:#000;color:#fff;border:1px solid #444;">Cc</div><span>CapCut</span></div>
+    </div>
+  </div>
+
+  <div class="tools-group">
+    <p class="tools-group__label">Business & Analytics</p>
+    <div class="tools">
+      <div class="tool"><img src="assets/logos/meta.svg" alt=""/><span>Meta Business</span></div>
+      <div class="tool"><img src="assets/logos/youtube.svg" alt=""/><span>YT Studio</span></div>
+      <div class="tool"><div class="tool__badge" style="background:#0A66C2;">in</div><span>LinkedIn</span></div>
+      <div class="tool"><img src="assets/logos/google.svg" alt=""/><span>Google WS</span></div>
+      <div class="tool"><div class="tool__badge" style="background:#00A1E0;">SF</div><span>Salesforce</span></div>
+      <div class="tool"><img src="assets/logos/asana.svg" alt=""/><span>Asana</span></div>
+    </div>
+  </div>
+
+  <div class="tools-group">
+    <p class="tools-group__label">AI & Automation</p>
+    <div class="tools">
+      <div class="tool"><div class="tool__badge" style="background:#10A37F;">AI</div><span>ChatGPT</span></div>
+      <div class="tool"><img src="assets/logos/anthropic.svg" alt=""/><span>Claude</span></div>
+      <div class="tool"><img src="assets/logos/zapier.svg" alt=""/><span>Zapier</span></div>
+      <div class="tool"><img src="assets/logos/notion.svg" alt=""/><span>Notion</span></div>
+      <div class="tool"><div class="tool__badge" style="background:linear-gradient(135deg,#FFD400,#FF7B00);color:#1a1422;">GHL</div><span>GoHighLevel</span></div>
+      <div class="tool"><img src="assets/logos/calendly.svg" alt=""/><span>Calendly</span></div>
+    </div>
+  </div>
+
+  <div class="pg-footer"><span>Elijah Montoya · Portfolio 2026</span><span>Page 07</span></div>
+</section>
+
+<!-- ============ PAGE 8: CONTACT ============ -->
+<section class="page final">
+  <p class="eyebrow" style="justify-content:center;">06 / Get in touch</p>
+  <h2>Ready to <em>grow your social?</em></h2>
+  <p>Tell me about your brand. I'll come back with a plan — strategy, creatives, captions, calendar, the lot.</p>
+
+  <div class="final-contacts">
+    <a href="mailto:eljamesm1@gmail.com">
+      <span>Email</span><strong>eljamesm1@gmail.com</strong>
+    </a>
+    <a href="tel:+639916839454">
+      <span>Phone</span><strong>+63 991 683 9454</strong>
+    </a>
+    <a href="https://www.linkedin.com/in/elijahjamesmontoya">
+      <span>LinkedIn</span><strong>/in/elijahjamesmontoya</strong>
+    </a>
+    <a href="#">
+      <span>Location</span><strong>Angeles City, Philippines</strong>
+    </a>
+  </div>
+
+  <div class="final-thanks">— Thank you. Let's make something great together.</div>
+</section>
+
+</body>
+</html>
